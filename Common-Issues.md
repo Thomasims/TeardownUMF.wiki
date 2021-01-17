@@ -11,3 +11,7 @@ You have an outdated version of UMF installed. Make sure you're running the late
 You're getting some kind of error on startup, this is usually due to a broken installation of the framework or because you're using a very outdated version of the framework.
 
 Verify your game files in steam to clear out broken files and make sure your game runs. If it works, redownload the latest version of UMF and install it.
+
+---
+
+If your problem isn't fixed by these instructions, check [open issues](https://github.com/Thomasims/TeardownUMF/issues) for a similar problem or create a new one.
