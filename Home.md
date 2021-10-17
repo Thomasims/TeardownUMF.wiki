@@ -16,16 +16,16 @@ These helpers facilitate writing more-concise code when dealing with [[Vectors|F
 
 ### Entities
 The entity system wraps the game's entity handles with an object to allow Object-Oriented Programming when dealing with the game world.
-- [[Entity|Features.Entities.Entity]] - Base entity, every other entity inherits from this.
-- [[Body|Features.Entities.Body]] - Body class.
-- [[Shape|Features.Entities.Shape]] - Shape class.
-- [[Joint|Features.Entities.Joint]] - Joint class.
-- [[Light|Features.Entities.Light]] - Light class.
-- [[Location|Features.Entities.Location]] - Location class.
-- [[Screen|Features.Entities.Screen]] - Screen class.
-- [[Trigger|Features.Entities.Body]] - Trigger class.
-- [[Vehicle|Features.Entities.Body]] - Vehicle class.
-- [[Player|Features.Entities.Player]] - Player class. This class does not inherit from Entity since the player does not have a handle.
+- [[Base Entity|Features.Entities.Entity]]
+- [[Body|Features.Entities.Body]]
+- [[Shape|Features.Entities.Shape]]
+- [[Joint|Features.Entities.Joint]]
+- [[Light|Features.Entities.Light]]
+- [[Location|Features.Entities.Location]]
+- [[Screen|Features.Entities.Screen]]
+- [[Trigger|Features.Entities.Body]]
+- [[Vehicle|Features.Entities.Body]]
+- [[Player|Features.Entities.Player]]
 
 ### Utilities
 This category keeps the various helpers used around the framework that don't really fit anywhere else. 
