@@ -12,7 +12,7 @@ The Tool System is designed to make the process of writing custom tools much eas
 - [[Animating the Model|Features.Tool.Animation]] (WIP)
 
 ### Vector Math
-These helpers facilitate writing more-concise code when dealing with [[Vectors|Features.Vector-Math.Vector]], [[Quaternions|Features.Vector-Math.Quaternion]] and [[Transformss|Features.Vector-Math.Transform]].
+These helpers facilitate writing more-concise code when dealing with [[Vectors|Features.Vector-Math.Vector]], [[Quaternions|Features.Vector-Math.Quaternion]] and [[Transforms|Features.Vector-Math.Transform]].
 
 ### Entities
 The entity system wraps the game's entity handles with an object to allow Object-Oriented Programming when dealing with the game world.
