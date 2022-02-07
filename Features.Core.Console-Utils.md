@@ -8,41 +8,41 @@ The console utils expose a shared registry key `game.console` for console output
 ### `printcolor (r, g, b)`
 Prints its arguments in the specified color to the console.
  Also prints to the screen if global `PRINTTOSCREEN` is set to true.
-#### Parameters:
-- `r`: number
-- `g`: number
-- `b`: number
+- Parameters:
+  - `r`: number
+  - `g`: number
+  - `b`: number
 
 ### `print (...)`
 Prints its arguments to the console.
  Also prints to the screen if global `PRINTTOSCREEN` is set to true.
-#### Parameters:
-- `...`: any
+- Parameters:
+  - `...`: 
 
 ### `printinfo (...)`
 Prints its arguments to the console.
  Also prints to the screen if global `PRINTTOSCREEN` is set to true.
-#### Parameters:
-- `...`: any
+- Parameters:
+  - `...`: 
 
 ### `warning (msg)`
 Prints a warning and the current stacktrace to the console.
  Also prints to the screen if global `PRINTTOSCREEN` is set to true.
-#### Parameters:
-- `msg`: any
+- Parameters:
+  - `msg`: any
 
 ### `printerror (...)`
 Prints its arguments to the console.
  Also prints to the screen if global `PRINTTOSCREEN` is set to true.
-#### Parameters:
-- `...`: any
+- Parameters:
+  - `...`: 
 
 ### `clearconsole ()`
 Clears the UMF console buffer.
 
 ### `softassert (b)`
 To be used with `pcall`, checks success value and prints the error if necessary.
-#### Parameters:
-- `b`: boolean
-#### Returns:
-- any
+- Parameters:
+  - `b`: boolean
+- Returns:
+  - any
