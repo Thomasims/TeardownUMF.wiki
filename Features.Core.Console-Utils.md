@@ -5,23 +5,44 @@ Setting global `PRINTTOSCREEN` to true will make these functions output to the s
 The console utils expose a shared registry key `game.console` for console output, meant to be used with `util.shared_buffer()` (max set to 128).
 
 ## Functions
-#### `printcolor(r, g, b, ...)`
-Prints varargs in the specified colors.
+### `printcolor (r, g, b)`
+Prints its arguments in the specified color to the console.
+ Also prints to the screen if global `PRINTTOSCREEN` is set to true.
+#### Parameters:
+- `r`: number
+- `g`: number
+- `b`: number
 
-#### `print(...)`
-Overloaded lua print to support UMF, does not override original behavior.
+### `print (...)`
+Prints its arguments to the console.
+ Also prints to the screen if global `PRINTTOSCREEN` is set to true.
+#### Parameters:
+- `...`: any
 
-#### `printinfo(...)`
-Prints varargs in the info color (0 0.6 1).
+### `printinfo (...)`
+Prints its arguments to the console.
+ Also prints to the screen if global `PRINTTOSCREEN` is set to true.
+#### Parameters:
+- `...`: any
 
-#### `warning(msg)`
-Prints msg in a warning format and color (1 0.7 0) with stacktrace.
+### `warning (msg)`
+Prints a warning and the current stacktrace to the console.
+ Also prints to the screen if global `PRINTTOSCREEN` is set to true.
+#### Parameters:
+- `msg`: any
 
-#### `printerror(...)`
-Prints varargs in the error color (1 0.2 0).
+### `printerror (...)`
+Prints its arguments to the console.
+ Also prints to the screen if global `PRINTTOSCREEN` is set to true.
+#### Parameters:
+- `...`: any
 
-#### `clearconsole()`
+### `clearconsole ()`
 Clears the UMF console buffer.
 
-#### `softassert(s, ...)`
-Calls `printerror(...)` if `s` is false, returns all parameters in all cases.
+### `softassert (b)`
+To be used with `pcall`, checks success value and prints the error if necessary.
+#### Parameters:
+- `b`: boolean
+#### Returns:
+- any

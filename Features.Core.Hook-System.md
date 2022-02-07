@@ -23,6 +23,58 @@ end)
 hook.run("my_event", "param 1", "param 2", "param 3")
 ```
 
+## Functions
+### `hook.add (event, identifier, func)`
+Hooks a function to the specified event.
+#### Parameters:
+- `event`: string
+- `identifier`: any (optional)
+- `func`: function
+
+### `hook.remove (event, identifier)`
+Removes a hook to an event by its identifier.
+#### Parameters:
+- `event`: string
+- `identifier`: any
+
+### `hook.run (event)`
+Executes all hooks associated to an event.
+#### Parameters:
+- `event`: string
+#### Returns:
+- any
+
+### `hook.saferun (event)`
+Executes all hooks associated to an event with `pcall`.
+#### Parameters:
+- `event`: string
+#### Returns:
+- any
+
+### `hook.used (event)`
+Tests if an event has hooks attached.
+#### Parameters:
+- `event`: string
+#### Returns:
+- boolean
+
+## Additional Helpers
+
+### `shoulddraw (kind)`
+Tests if a UI element should be drawn.
+#### Parameters:
+- `kind`: string
+#### Returns:
+- boolean
+
+### `UpdateQuickloadPatch ()`
+Updates the list of libraries known by the Quickload Patch.
+
+### `IsPlayerInVehicle ()`
+Checks if the player is in a vehicle.
+#### Returns:
+- boolean
+
 ## Built-in Events
 - `base.init`
   - Called with `init()`
