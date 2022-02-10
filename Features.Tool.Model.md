@@ -12,7 +12,7 @@ You're going to need to make your tool model in whatever editor you use, I use M
 
 You have to then separate each moving part into its own object and give each of these objects a unique name like so:
 
-
+[[images/umf-tool-magica]]
 
 One of the most important things to remember when making your tool is that UMF is not magic. Every moving part of your tool must be its own object and can't be duplicated in-game so make sure to include as many objects as you need - even if some *look* identical.
 
@@ -20,7 +20,13 @@ One of the most important things to remember when making your tool is that UMF i
 
 The editor is where you'll do most of the fine-tuning on the model; positioning shapes, creating bones, etc...
 
-
+[[images/umf-tool-editor-1]]
+[[images/umf-tool-editor-2]]
+[[images/umf-tool-editor-3]]
+[[images/umf-tool-editor-4]]
+[[images/umf-tool-editor-5]]
+[[images/umf-tool-editor-6]]
+[[images/umf-tool-editor-7]]
 
 ## Setup
 ## Usage
