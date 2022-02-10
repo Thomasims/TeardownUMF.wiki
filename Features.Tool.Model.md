@@ -8,7 +8,7 @@ It is segmented in four main steps:
 
 ## MagicaVoxel
 
-You're going to need to make your tool model in whatever editor you use, I use MagicaVoxel but you're free to use anything you want if you can get it to output .vox files.
+You first need to make your tool model in whatever editor you use, I use MagicaVoxel but you're free to use anything you want if you can get it to output .vox files.
 
 You have to then separate each moving part into its own object and give each of these objects a unique name like so:
 
@@ -18,14 +18,42 @@ One of the most important things to remember when making your tool is that UMF i
 
 ## In-Game Editor
 
-The editor is where you'll do most of the fine-tuning on the model; positioning shapes, creating bones, etc...
+The editor is where you'll do most of the fine-tuning on the model; positioning shapes, creating bones, etc. I'm not going to go over typical editor controls or techniques to move stuff around, [have a look at the official documentation for that](https://www.teardowngame.com/modding/index.html#editor).
+
+The first step is importing the vox file of your tool, since tools in teardown are shown at scale 0.5 I recommend setting the scale of the vox to 0.5 and your move snap to 0.25.
 
 [[images/umf-tool-editor-1]]
+
+Once that's done you can split the vox its component shapes and put them in a new group, this group will be the prefab we export later.
+
 [[images/umf-tool-editor-2]]
 [[images/umf-tool-editor-3]]
+*Note: at this point you should move the center of the main group to where you want the "center of mass" to be.*
+
+With the basic setup out of the way, it's time to start organizing this thing...
+
 [[images/umf-tool-editor-4]]
+
+Alright so there's a few important things to understand here for this structure to make sense:
+### Groups
+Groups *with a name* in the editor will be interpreted as "bones" by UMF, this means that you'll be able to move and rotate them local to their parent with code much like you're able to in the editor. This also means that if you move one of the parent groups, all its children will move with it in the way you would expect.
+
+The center of rotation for these bones is defined by where you place the center of the group. The default position and orientation of your bone will be `Transform(Vec(0, 0, 0), QuatEuler(0, 0, 0))`, setting the transform of the bone is relative to the position you setup in the editor.
+
 [[images/umf-tool-editor-5]]
+
+### Vox
+Vox elements will move with their parent group and will always keep the same "local position" relative to them. If you've ever tried to rotate a shape around a point you'll find this solves that problem fairly neatly.
+
+### Locations
+Locations behave essentially the same as groups in the sense that they're also interpreted as bones, the key difference being that setting their transform in code does not start at `Transform(Vec(0, 0, 0), QuatEuler(0, 0, 0))` but rather at the actual local position relative to their parent.
+
+In general this difference doesn't matter since they're typically used as "markers" that you can reference in code to get a world transform for effects.
+
 [[images/umf-tool-editor-6]]
+
+Finally you can turn the top group into a prefab. In the next step we'll be importing the text content of the generated xml file.
+
 [[images/umf-tool-editor-7]]
 
 ## Setup
