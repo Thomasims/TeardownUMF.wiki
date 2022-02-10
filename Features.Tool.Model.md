@@ -3,7 +3,7 @@ The aim of this page is to teach you how to structure your tool vox file and how
 It is segmented in four main steps:
 1. [Making sure your vox model will work with the system](#magicavoxel).
 2. [Using the Teardown Editor to create your prefab](#in-game-editor).
-3. [Setting up the prefab with your tool](#setup).
+3. [Setting up the prefab in your tool code](#setup).
 4. [Using the armature](#usage).
 
 ## MagicaVoxel
@@ -57,4 +57,61 @@ Finally you can turn the top group into a prefab. In the next step we'll be impo
 [[images/umf-tool-editor-7]]
 
 ## Setup
+
+Importing the prefab in the tool code is fairly simple, we're only going to replace this line in the tool code..:
+
+```lua
+TOOL.model = "MOD/vox/physgun.vox"
+```
+
+.. to something like this:
+
+```lua
+TOOL.model = {
+	-- Paste the XML inside the [[ ]]
+	prefab = [[
+		<prefab version="0.9.2">
+			<group id_="347689696" open_="true" name="physgun" pos="-21.875 0.825 6.15" rot="0.0 180.0 0.0">
+				... A bunch of XML ...
+			</group>
+		</prefab>
+	]],
+	objects = {
+		{ "cannon", Vec( 5, 3, 5 ) },
+		{ "core_2", Vec( 5, 2, 5 ) },
+		{ "core_1", Vec( 5, 2, 5 ) },
+		{ "core_0", Vec( 5, 2, 5 ) },
+		{ "arm_21", Vec( 1, 1, 2 ) },
+		{ "arm_11", Vec( 1, 1, 2 ) },
+		{ "arm_01", Vec( 1, 1, 2 ) },
+		{ "arm_20", Vec( 1, 1, 5 ) },
+		{ "arm_10", Vec( 1, 1, 5 ) },
+		{ "arm_00", Vec( 1, 1, 5 ) },
+		{ "body", Vec( 9, 6, 5 ) },
+	},
+}
+```
+
+Here are the values that can go in the model table:
+
+### `prefab` (required)
+
+The entire text content of the prefab XML you exported in the previous step as a string. The actual indentation inside the string does not matter and there's a few ignored properties that you may remove if you wish to trim down the size of the prefab.
+
+### `objects`
+
+This is the list of objects as seen in the Outline in MagicaVoxel:
+
+[[images/umf-tool-setup-1]]
+
+For each object in that list, you need a corresponding entry in the objects table with the format:
+```lua
+{ "name", Vec( x, y, z ) }
+```
+The Vector on each line is the size *as seen in MagicaVoxel in edit mode*:
+
+[[images/umf-tool-setup-2]]
+
+And that's it! Please be aware that the position of the tool on your screen is not dependant on where it is in Magica unlike basic tool models. To position it properly you have to use [`SetToolTransform`](https://teardowngame.com/modding/api.html#SetToolTransform) with a transform relative to the camera (such as `Transform( Vec( 0.425, -0.375, -0.55 ), QuatEuler( 0, 0, 0 ) )`)
+
 ## Usage
