@@ -115,3 +115,52 @@ The Vector on each line is the size *as seen in MagicaVoxel in edit mode*:
 And that's it! Please be aware that the position of the tool on your screen is not dependant on where it is in Magica unlike basic tool models. To position it properly you have to use [`SetToolTransform`](https://teardowngame.com/modding/api.html#SetToolTransform) with a transform relative to the camera (such as `Transform( Vec( 0.425, -0.375, -0.55 ), QuatEuler( 0, 0, 0 ) )`)
 
 ## Usage
+
+There are two main aspects of this new tool armature that are particularly useful at run-time:
+- Manipulating the bones, i.e. changing their position and/or rotation.
+- Querying the transforms of the bones in the world.
+
+### Bone Manipulation
+
+All bone manipulation should be done in the tool's Animate callback, this event is called right before UMF updates the tool armature and applies it to the tool model.
+
+```lua
+function TOOL:Animate()
+	local armature = self.armature
+
+	-- slowly rotate the arms_rot bone along its Z axis (roll)
+	armature:SetBoneTransform( "arms_rot", Transform( Vec(), QuatEuler( 0, 0, GetTime() * 60 ) ) )
+end
+```
+
+Currently you can only change the local transform of the bone and its jiggle parameters:
+```lua
+-- Set "offset" transform of the bone, moving it relative to its starting position.
+armature:SetBoneTransform( "bone_name", Transform( ... ) )
+-- Change the jiggle behavior: amount and optional constraints such as gravity, by default there is no jiggle.
+armature:SetBoneJiggle( "bone_name", amount, { gravity = 1 } )
+```
+
+### Bone Querying
+
+A common need when making tools is getting a position on the tool to draw something like a sprite, a line, spawn particles, etc.
+The tool table provides a shorthand to get the position in the world of a specific bone:
+
+```lua
+local transform = self:GetBoneGlobalTransform( "bone_name" )
+```
+
+It bears repeating that this is a *world* transform, meaning you don't have to do any more conversion on it to use it in drawing and particles functions.
+
+Another shorthand function related to the armature is the debug draw function to call in your tick or draw callback:
+```lua
+self:DrawDebug()
+```
+
+[[images/umf-tool-usage-1]]
+
+***Tip**: You can combine this with `TOOL:DrawInWorld( transform )` for a full debug view of your tool.*
+
+## Next steps
+
+That's it for this tutorial on UMF Tool Armatures, one significantly annoying part of this system is having to manually animate each bone yourself. [[I'm working on that|Features.Tool.Animation]].
