@@ -98,7 +98,7 @@ Here are the values that can go in the model table:
 
 The entire text content of the prefab XML you exported in the previous step as a string. The actual indentation inside the string does not matter and there's a few ignored properties that you may remove if you wish to trim down the size of the prefab.
 
-### `objects`
+### `objects` (required)
 
 This is the list of objects as seen in the Outline in MagicaVoxel:
 
@@ -111,6 +111,16 @@ For each object in that list, you need a corresponding entry in the objects tabl
 The Vector on each line is the size *as seen in MagicaVoxel in edit mode*:
 
 [[images/umf-tool-setup-2]]
+
+### `scale` (optional)
+
+If you did not rig the model with the proper (0.5) scale in the editor, you can set this property to 0.5.
+
+### `path` (optional)
+
+If for some reason the path to the vox file is wrong in your prefab, you can override it with this property.
+
+---
 
 And that's it! Please be aware that the position of the tool on your screen is not dependant on where it is in Magica unlike basic tool models. To position it properly you have to use [`SetToolTransform`](https://teardowngame.com/modding/api.html#SetToolTransform) with a transform relative to the camera (such as `Transform( Vec( 0.425, -0.375, -0.55 ), QuatEuler( 0, 0, 0 ) )`)
 
