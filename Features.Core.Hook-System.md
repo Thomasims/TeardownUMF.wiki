@@ -27,53 +27,55 @@ hook.run("my_event", "param 1", "param 2", "param 3")
 ### `hook.add (event, identifier, func)`
 Hooks a function to the specified event.
 - Parameters:
-  - `event`: string
-  - `identifier`: any
-  - `func`: function
+  - `event` (string): Event name.
+  - `identifier` (any, optional): Unique identifier for this function.
+  - `func` (function): Function to call when the event is triggered.
 
 ### `hook.remove (event, identifier)`
 Removes a hook to an event by its identifier.
 - Parameters:
-  - `event`: string
-  - `identifier`: any
+  - `event` (string): Event name.
+  - `identifier` (any): Unique identifier of the function to remove.
 
-### `hook.run (event)`
+### `... = hook.run (event, ...)`
 Executes all hooks associated to an event.
 - Parameters:
-  - `event`: string
+  - `event` (string): Event name.
+  - `...` (any): Parameters to pass along.
 - Returns:
-  - any
+  - `...` (any): Return values of the first handler that returned something.
 
-### `hook.saferun (event)`
+### `... = hook.saferun (event, ...)`
 Executes all hooks associated to an event with `pcall`.
 - Parameters:
-  - `event`: string
+  - `event` (string): Event name.
+  - `...` (any): Parameters to pass along.
 - Returns:
-  - any
+  - `...` (any): Return values of the first handler that returned something.
 
-### `hook.used (event)`
+### `used = hook.used (event)`
 Tests if an event has hooks attached.
 - Parameters:
-  - `event`: string
+  - `event` (string): Event name.
 - Returns:
-  - boolean
+  - `used` (boolean): True if the event has handlers.
 
 ## Additional Helpers
 
-### `shoulddraw (kind)`
-Tests if a UI element should be drawn.
+### `result = shoulddraw (kind)`
+Tests if a UI element should be drawn by calling the event `api.shoulddraw`.
 - Parameters:
-  - `kind`: string
+  - `kind` (string): Part of the UI to test for.
 - Returns:
-  - boolean
+  - `result` (boolean): True if no handler returned `true`.
 
 ### `UpdateQuickloadPatch ()`
 Updates the list of libraries known by the Quickload Patch.
 
-### `IsPlayerInVehicle ()`
+### `invehicle = IsPlayerInVehicle ()`
 Checks if the player is in a vehicle.
 - Returns:
-  - boolean
+  - `invehicle` (boolean): True if the player is in a vehicle
 
 ## Built-in Events
 - `base.init`
