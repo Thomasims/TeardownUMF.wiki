@@ -157,12 +157,12 @@ This event is called when the mouse wheel is scrolled with the tool deployed and
 - Parameters:
   - `ds` (number): Movement of the mouse wheel.
 
-### `TOOL:MousePressed ()`
+### `TOOL:MousePressed (button)`
 This event is called when the player presses a mouse button with the tool deployed and useable.
 - Parameters:
   - `button` (string): Button name.
 
-### `TOOL:MouseReleased ()`
+### `TOOL:MouseReleased (button)`
 This event is called when the player releases a mouse button with the tool deployed and useable.
 - Parameters:
   - `button` (string): Button name.
