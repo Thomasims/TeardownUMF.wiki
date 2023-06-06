@@ -1,4 +1,4 @@
-The aim of this page is to teach you how to structure your tool vox file and how to use the editor to "rig" it in such a way that UMF is capable of loading it in-game.
+This page is a guide for structure your tool vox file, "rigging" the model using Teardown's editor, and importing the .XML for UMF.
 
 The process involves four main steps:
 1. [Preparing your vox model for UMF](#model-preparation).
