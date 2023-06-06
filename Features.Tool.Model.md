@@ -14,12 +14,15 @@ Then, separate each moving part into a separate object with a unique name:
 
 [[images/umf-tool-magica]]
 
-One of the most important things to remember when making your tool is that UMF is not magic. Every moving part of your tool must be its own object and can't be duplicated in-game so make sure to include as many objects as you need - even if some *look* identical.
+**Note:** Every moving part of your tool _must be its own object_ and _can't be duplicated in-game_. Make sure to include as many objects as you need—even if some _look_ identical.
+
+Once you have split your model into component parts, export the vox file into your mod folder. 
 
 ## In-Game Editor
 
-The editor is where you'll do most of the fine-tuning on the model; positioning shapes, creating bones, etc. I'm not going to go over typical editor controls or techniques to move stuff around, [have a look at the official documentation for that](https://www.teardowngame.com/modding/index.html#editor).
+The editor is where you'll do most of the fine-tuning on the model, like positioning objects, naming components, and creating bones. This guide will _not_ cover the basics of the editor; [have a look at the official documentation for that](https://www.teardowngame.com/modding/index.html#editor).
 
+**Note:** To get your files in the editor, you must press "edit" on an existing _content mod_ (e.g. `basic.xml`). Then _copy_, don't _move_, your vox into that folder. You can now access your model through a new _vox object_.
 The first step is importing the vox file of your tool, since tools in teardown are shown at scale 0.5 I recommend setting the scale of the vox to 0.5 and your move snap to 0.25.
 
 [[images/umf-tool-editor-1]]
