@@ -1,9 +1,9 @@
 The aim of this page is to teach you how to structure your tool vox file and how to use the editor to "rig" it in such a way that UMF is capable of loading it in-game.
 
 It is segmented in four main steps:
-1. [Making sure your vox model will work with the system](#magicavoxel).
-2. [Using the Teardown Editor to create your prefab](#in-game-editor).
-3. [Setting up the prefab in your tool code](#setup).
+1. [Preparing your vox model for UMF](#magicavoxel).
+2. [Creating a prefab with your tool in the in-game editor](#in-game-editor).
+3. [Configuring the prefab XML in your code](#setup).
 4. [Using the armature](#usage).
 
 ## MagicaVoxel
