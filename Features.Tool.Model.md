@@ -1,16 +1,16 @@
 The aim of this page is to teach you how to structure your tool vox file and how to use the editor to "rig" it in such a way that UMF is capable of loading it in-game.
 
-It is segmented in four main steps:
+The process involves four main steps:
 1. [Preparing your vox model for UMF](#magicavoxel).
 2. [Creating a prefab with your tool in the in-game editor](#in-game-editor).
 3. [Configuring the prefab XML in your code](#setup).
-4. [Using the armature](#usage).
+4. [Utilizing the armature](#usage).
 
 ## MagicaVoxel
 
-You first need to make your tool model in whatever editor you use, I use MagicaVoxel but you're free to use anything you want if you can get it to output .vox files.
+You first need to make your tool model in whatever editor you use. MagicaVoxel is the most common and will be documented here, but any vox editor should work.
 
-You have to then separate each moving part into its own object and give each of these objects a unique name like so:
+Then, separate each moving part into a separate object with a unique name:
 
 [[images/umf-tool-magica]]
 
