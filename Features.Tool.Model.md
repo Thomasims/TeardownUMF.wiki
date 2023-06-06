@@ -1,12 +1,12 @@
 The aim of this page is to teach you how to structure your tool vox file and how to use the editor to "rig" it in such a way that UMF is capable of loading it in-game.
 
 The process involves four main steps:
-1. [Preparing your vox model for UMF](#magicavoxel).
+1. [Preparing your vox model for UMF](#model-preparation).
 2. [Creating a prefab with your tool in the in-game editor](#in-game-editor).
 3. [Configuring the prefab XML in your code](#setup).
 4. [Utilizing the armature](#usage).
 
-## MagicaVoxel
+## Model preparation
 
 You first need to make your tool model in whatever editor you use. MagicaVoxel is the most common and will be documented here, but any vox editor should work.
 
@@ -23,7 +23,12 @@ Once you have split your model into component parts, export the vox file into yo
 The editor is where you'll do most of the fine-tuning on the model, like positioning objects, naming components, and creating bones. This guide will _not_ cover the basics of the editor; [have a look at the official documentation for that](https://www.teardowngame.com/modding/index.html#editor).
 
 **Note:** To get your files in the editor, you must press "edit" on an existing _content mod_ (e.g. `basic.xml`). Then _copy_, don't _move_, your vox into that folder. You can now access your model through a new _vox object_.
-The first step is importing the vox file of your tool, since tools in teardown are shown at scale 0.5 I recommend setting the scale of the vox to 0.5 and your move snap to 0.25.
+
+Select your model using the "file" property of the vox object, but make sure the "object" property is set to "\<root\>"
+
+Next, split your model into its subshapes using `Tools > Split up vox to subshapes`. If you formatted your model correctly in [the previous section](#model-preparation), this should create a bunch of vox objects in the editor.
+
+**Note:** Since Teardown uses 0.5 scale for tool voxels, it's a good idea to set the "scale" property in your vox objects to 0.5, as this simplifies things a little later. 
 
 [[images/umf-tool-editor-1]]
 
