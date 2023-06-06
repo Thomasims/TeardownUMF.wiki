@@ -26,17 +26,19 @@ The editor is where you'll do most of the fine-tuning on the model, like positio
 
 Select your model using the "file" property of the vox object, but make sure the "object" property is set to "\<root\>"
 
-Next, split your model into its subshapes using `Tools > Split up vox to subshapes`. If you formatted your model correctly in [the previous section](#model-preparation), this should create a bunch of vox objects in the editor.
-
-**Note:** Since Teardown uses 0.5 scale for tool voxels, it's a good idea to set the "scale" property in your vox objects to 0.5, as this simplifies things a little later. 
+**Note:** Since Teardown uses 0.5 scale for tool voxels, it's a good idea to set the "scale" property in your vox object to 0.5, as this simplifies things later. 
 
 [[images/umf-tool-editor-1]]
 
-Once that's done you can split the vox its component shapes and put them in a new group, this group will be the prefab we export later.
+Next, split your model into its subshapes using `Tools > Split up vox to subshapes`. If you formatted your model correctly in [the previous section](#model-preparation), this should create a bunch of vox objects in the editor:
 
 [[images/umf-tool-editor-2]]
+
+Put these objects in a _named group_:
+
 [[images/umf-tool-editor-3]]
-*Note: at this point you should move the center of the main group to where you want the "center of mass" to be.*
+
+...and set the center of rotation on the _group_ by CTRL+DRAGGING the axis in the middle:
 
 With the basic setup out of the way, it's time to start organizing this thing...
 
