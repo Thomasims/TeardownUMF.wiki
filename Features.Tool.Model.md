@@ -102,11 +102,11 @@ TOOL.model = {
 }
 ```
 
-Here are the values that can go in the model table:
+Here's a breakdown of what to include:
 
 ### `prefab` (required)
 
-The entire text content of the prefab XML you exported in the previous step as a string. The actual indentation inside the string does not matter and there's a few ignored properties that you may remove if you wish to trim down the size of the prefab.
+The entire text content of the prefab XML you exported in the previous step. The indentation inside the string does not matter, and there are a few properties that you may remove if you wish, as they are ultimately ignored.
 
 ### `objects` (required)
 
@@ -118,9 +118,11 @@ For each object in that list, you need a corresponding entry in the objects tabl
 ```lua
 { "name", Vec( x, y, z ) }
 ```
-The Vector on each line is the size *as seen in MagicaVoxel in edit mode*:
+The Vector on each line is the bounding box _size_ of the object when you edit it:
 
 [[images/umf-tool-setup-2]]
+
+_Note:_ This list _must be accurate_ and _in order_. If your objects are misbehaving, double-check the list.
 
 ### `scale` (optional)
 
