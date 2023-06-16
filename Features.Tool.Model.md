@@ -14,8 +14,6 @@ Then, separate each moving part into a separate object with a unique name:
 
 [[images/umf-tool-magica]]
 
-**Note:** Every moving part of your tool _must be its own object_ and _can't be duplicated in-game_. Make sure to include as many objects as you need—even if some _look_ identical.
-
 Once you have split your model into component parts, export the vox file into your mod folder. 
 
 ## In-Game Editor
@@ -26,7 +24,7 @@ The editor is where you'll do most of the fine-tuning on the model, like positio
 
 Select your model using the "file" property of the vox object, but make sure the "object" property is set to "\<root\>"
 
-**Note:** Since Teardown uses 0.5 scale for tool voxels, it's a good idea to set the "scale" property in your vox object to 0.5, as this simplifies things later. 
+**Note:** Since Teardown uses 0.5 scale for normal tools, it's a good idea to set the "scale" property in your vox object to 0.5, though you can pick any scale if you want more or less details.
 
 [[images/umf-tool-editor-1]]
 
@@ -77,60 +75,19 @@ TOOL.model = "MOD/vox/physgun.vox"
 .. to something like this:
 
 ```lua
-TOOL.model = {
-	-- Paste the XML inside the [[ ]]
-	prefab = [[
-		<prefab version="0.9.2">
-			<group id_="347689696" open_="true" name="physgun" pos="-21.875 0.825 6.15" rot="0.0 180.0 0.0">
-				... A bunch of XML ...
-			</group>
-		</prefab>
-	]],
-	objects = {
-		{ "cannon", Vec( 5, 3, 5 ) },
-		{ "core_2", Vec( 5, 2, 5 ) },
-		{ "core_1", Vec( 5, 2, 5 ) },
-		{ "core_0", Vec( 5, 2, 5 ) },
-		{ "arm_21", Vec( 1, 1, 2 ) },
-		{ "arm_11", Vec( 1, 1, 2 ) },
-		{ "arm_01", Vec( 1, 1, 2 ) },
-		{ "arm_20", Vec( 1, 1, 5 ) },
-		{ "arm_10", Vec( 1, 1, 5 ) },
-		{ "arm_00", Vec( 1, 1, 5 ) },
-		{ "body", Vec( 9, 6, 5 ) },
-	},
-}
+-- Paste the XML inside the [[ ]]
+TOOL.model = [[
+<prefab version="0.9.2">
+	<group id_="347689696" open_="true" name="physgun" pos="-21.875 0.825 6.15" rot="0.0 180.0 0.0">
+		... A bunch of XML ...
+	</group>
+</prefab>
+]]
 ```
 
-Here's a breakdown of what to include:
+Make sure that you copy the entirety of the prefab XML you exported in the previous step. The spacing before lines ("indentation") doesn't matter here.
 
-### `prefab` (required)
-
-The entire text content of the prefab XML you exported in the previous step. The indentation inside the string does not matter, and there are a few properties that you may remove if you wish, as they are ultimately ignored.
-
-### `objects` (required)
-
-This is the list of objects as seen in the Outline in MagicaVoxel:
-
-[[images/umf-tool-setup-1]]
-
-For each object in that list, you need a corresponding entry in the objects table with the format:
-```lua
-{ "name", Vec( x, y, z ) }
-```
-The Vector on each line is the bounding box _size_ of the object when you edit it:
-
-[[images/umf-tool-setup-2]]
-
-_Note:_ This list _must be accurate_ and _in order_. If your objects are misbehaving, double-check the list.
-
-### `scale` (optional)
-
-If you did not rig the model with the proper (0.5) scale in the editor, you can set this property to 0.5.
-
-### `path` (optional)
-
-If for some reason the path to the vox file is wrong in your prefab, you can override it with this property.
+UMF will pick up on the fact that you're no longer giving it a path and will try to make sense of the XML instead.
 
 ---
 
